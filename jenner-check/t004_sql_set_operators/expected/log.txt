@@ -1,0 +1,138 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname airline "%sysfunc(pathname(work))";
+NOTE: Libref AIRLINE refers to the same physical library as WORK.
+NOTE: Libref AIRLINE was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_511a00459dbd439fb568f56f1030ff56/work/711509c3-67d6-4bc5-bdad-8c889bc90630
+5
+6          data airline.payrollmaster;
+7            length EmpID $6 Gender $1 JobCode $3;
+8            input EmpID $ Gender $ JobCode $ Salary DateOfBirth : date9.;
+9            format DateOfBirth date9.;
+10           datalines;
+21         ;
+22         run;
+
+NOTE: The data set AIRLINE.PAYROLLMASTER has 10 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24         data airline.staffmaster;
+25           length EmpID $6 LastName FirstName $12 City $12 State $2;
+26           input EmpID $ LastName $ FirstName $ City $ State $;
+27           datalines;
+38         ;
+39         run;
+
+NOTE: The data set AIRLINE.STAFFMASTER has 10 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40
+41         data airline.staffchanges;
+42           length EmpID $6 LastName FirstName $12;
+43           input EmpID $ LastName $ FirstName $;
+44           datalines;
+49         ;
+50         run;
+
+NOTE: The data set AIRLINE.STAFFCHANGES has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51
+52           /* SET ����*/
+53
+54         data alpha;
+55         input X $ A $;
+56         cards;
+62         ;
+63
+64
+
+NOTE: The data set WORK.ALPHA has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65         data beta;
+66         input X $ B $;
+67         cards;
+73         ;
+74
+
+NOTE: The data set WORK.BETA has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75         /*CORR�� position ���ʷ� ��ġ�°� �ƴ϶� ������ �÷��� ���Ʒ��� ��ġ�� ��
+76         ALL�� SETƯ���� ������ duplicate�� ����ϴ� ��*/
+77         proc sql;
+78         select *
+79            from alpha
+80         except corr all
+81         select *
+82            from beta;
+83         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.02 seconds
+      
+
+84
+85         proc sql;
+86         select *
+87            from alpha
+88         except corr
+89         select *
+90            from beta;
+91         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+92
+93         proc sql;
+94         select *
+95            from alpha
+96         except all
+97         select *
+98            from beta;
+99         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+100
+101        /*����Ǯ��*/
+102        proc sql;
+103        select count(*)
+104        from
+105        (select EmpId
+106        from airline.staffmaster
+107        except all
+108        select EmpId
+109        from airline.staffchanges);
+110        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+111
+112

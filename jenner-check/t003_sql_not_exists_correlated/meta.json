@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_sql_not_exists_correlated",
+  "source_file": "week4_3수업.sas",
+  "source_blob_sha": "b0918ed95bab346c6d3950d8f93f7e6bd4169041",
+  "source_commit": "d039d51647d1416d6eac938d793d820c9f1f790e",
+  "notes": "PROC SQL NOT EXISTS correlated subquery plus the EmpID=EmpID variant; work.fa and airline.flightschedule mocked via autoexec"
+}

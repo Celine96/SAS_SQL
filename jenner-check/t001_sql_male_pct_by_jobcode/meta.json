@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_sql_male_pct_by_jobcode",
+  "source_file": "mid(2020)_1.sas",
+  "source_blob_sha": "874da55b57a98d0ef1a94634392d76f5b50986b7",
+  "source_commit": "d039d51647d1416d6eac938d793d820c9f1f790e",
+  "notes": "PROC SQL male/female counts and percent per JobCode using CALCULATED; airline.payrollmaster mocked with 10 invented rows via autoexec"
+}

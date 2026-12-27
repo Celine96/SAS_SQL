@@ -1,0 +1,24 @@
+                                                   The Jenner System               05:14 Sunday, December 27, 2026     1
+
+MeanSalary
+----------
+     66650
+
+                                                   The Jenner System               05:14 Sunday, December 27, 2026     2
+
+JobCode  MeanSalary
+-------------------
+NA1           61000
+NA2           68000
+PT1           95000
+PT2           99000
+PT3          120500
+
+                                                   The Jenner System               05:14 Sunday, December 27, 2026     3
+
+JobCode  MeanSalary
+-------------------
+NA2           68000
+PT1           95000
+PT2           99000
+PT3          120500

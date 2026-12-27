@@ -1,0 +1,13 @@
+                                                   The Jenner System               05:14 Sunday, December 27, 2026     1
+
+                                             Male
+JobCode     Total      Male    Female  Percentage
+-------------------------------------------------
+FA2             1         0         1       0.00%
+FA3             1         0         1       0.00%
+NA2             1         0         1       0.00%
+PT3             1         0         1       0.00%
+FA1             3         2         1      66.67%
+NA1             1         1         0     100.00%
+PT1             1         1         0     100.00%
+PT2             1         1         0     100.00%

@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-27T05:14:57.045598Z",
+  "_captured_run_id": "r_cf80e1c0d61d4ecd886bf0f6736deb4b",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set AIRLINE.PAYROLLMASTER has 10 observations and 5 variables.",
+    "NOTE: PROCEDURE SQL used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

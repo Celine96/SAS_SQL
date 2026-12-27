@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-27T05:14:57.046497Z",
+  "_captured_run_id": "r_63f27ac122d641cfab8338f95926edba",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.FA has 5 observations and 3 variables.",
+    "NOTE: PROCEDURE SQL used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

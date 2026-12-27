@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_macro_symputx_loop",
+  "source_file": "week14_3.sas",
+  "source_blob_sha": "442a57159c44cac34a2bfc30dfead1b94f8be775",
+  "source_commit": "d039d51647d1416d6eac938d793d820c9f1f790e",
+  "notes": "DATA step CALL SYMPUTX filling indexed macro variables, then %DO loop with &&country&i; orion.country mocked with 5 rows via autoexec"
+}

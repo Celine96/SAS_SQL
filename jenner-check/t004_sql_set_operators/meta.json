@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_sql_set_operators",
+  "source_file": "week6_1수업(set).sas",
+  "source_blob_sha": "eed61d413e75f56d6dd7950b86d4e9e3138bd25a",
+  "source_commit": "d039d51647d1416d6eac938d793d820c9f1f790e",
+  "notes": "PROC SQL EXCEPT / EXCEPT CORR / EXCEPT ALL on alpha and beta; airline.staffchanges mocked via autoexec"
+}

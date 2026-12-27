@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-27T05:14:57.048267Z",
+  "_captured_run_id": "r_14672e08a50947358ffbc4730bdcad96",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "Country5 is United States",
+    "GLOBAL NUMROWS 5"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

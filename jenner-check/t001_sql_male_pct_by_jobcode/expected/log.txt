@@ -1,0 +1,57 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname airline "%sysfunc(pathname(work))";
+NOTE: Libref AIRLINE refers to the same physical library as WORK.
+NOTE: Libref AIRLINE was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_bb902445b8dd456ca99d97757665e87b/work/9899d6cb-a0e6-47a1-a7e2-a9e4087183f9
+5
+6          data airline.payrollmaster;
+7            length EmpID $6 Gender $1 JobCode $3;
+8            input EmpID $ Gender $ JobCode $ Salary DateOfBirth : date9.;
+9            format DateOfBirth date9.;
+10           datalines;
+21         ;
+22         run;
+
+NOTE: The data set AIRLINE.PAYROLLMASTER has 10 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24         data airline.staffmaster;
+25           length EmpID $6 LastName FirstName $12 City $12 State $2;
+26           input EmpID $ LastName $ FirstName $ City $ State $;
+27           datalines;
+38         ;
+39         run;
+
+NOTE: The data set AIRLINE.STAFFMASTER has 10 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40
+41         /*1. Using airline.payrollmaster table, create report that display the columns of total number of employees total number of male employees, total
+42         number of female employee, percent of male employees by jobcode. Order the report according to the percent of male order.
+43         Add label and format to the percent of male employees column. (10pt)
+44         1. airline.payrollmaster 테이블을 이용하여 다음의 컬럼을 출력한다. 총 직원수, 총 남자직원수, 총 여자직원수, 남자직원의 비율을 jobcode 별로 계산하여 출력한다. 4
+45         이때 계산된 남자직원의 비율에 따라 오름차순으로 정렬한다. 남자직원의 비율 컬럼에 적절한 label과 format을 할당한다. (10점)*/
+46
+47         proc sql;
+48         select jobcode, count(empid) as Total, sum(gender='M') as Male, sum(gender='F') as Female,
+49         		calculated Male/calculated Total as percent label = 'Male Percentage' format=percent8.2
+50         		from airline.payrollmaster
+51         		group by jobcode
+52         		order by percent;
+53         		quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
